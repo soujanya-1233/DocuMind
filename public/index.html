@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DocuMind | AI Document Assistant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* GLOBAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #090d1b;
+    color: #f5f6ff;
+    min-height: 100vh;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 255px;
+    height: 100vh;
+    padding: 25px 18px;
+    background: #0e1527;
+    border-right: 1px solid #26314a;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 800;
+    padding: 0 10px 30px;
+    border-bottom: 1px solid #26314a;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #8175ff, #4d8dff);
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.brand span {
+    color: #9990ff;
+}
+
+.nav-heading {
+    color: #69758e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 25px 12px 12px;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 13px 14px;
+    border: none;
+    background: transparent;
+    color: #929db5;
+    border-radius: 9px;
+    font-size: 12px;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.nav-item:hover {
+    background: #1c2740;
+    color: white;
+}
+
+.nav-item.active {
+    background: linear-gradient(
+        100deg,
+        rgba(118,104,237,0.25),
+        rgba(82,126,244,0.13)
+    );
+    color: #b5aaff;
+    border-left: 3px solid #8175ff;
+}
+
+.nav-icon {
+    font-size: 18px;
+    width: 23px;
+    text-align: center;
+}
+
+/* PROFILE AND LOGOUT */
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #26314a;
+    padding-top: 18px;
+    padding-bottom: 100px;
+    flex-shrink: 0;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 7px;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    background: #34318b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#userName {
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.profile-info p {
+    font-size: 10px;
+    color: #69758e;
+    margin-top: 4px;
+}
+
+.logout-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #39445f;
+    padding: 10px;
+    color: #d5d9e7;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.logout-btn:hover {
+    background: #252e45;
+}
+
+/* MAIN AREA */
+
+.main-area {
+    margin-left: 255px;
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 72px;
+    background: #11182a;
+    border-bottom: 1px solid #26314a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 38px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.topbar-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.topbar-right {
+    font-size: 11px;
+    color: #929db5;
+}
+
+.content {
+    max-width: 1200px;
+    margin: auto;
+    padding: 38px;
+}
+
+/* PAGE NAVIGATION */
+
+.page {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADINGS */
+
+.tag {
+    color: #a49aff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.page-title {
+    font-size: 30px;
+    letter-spacing: -0.8px;
+    margin-bottom: 10px;
+}
+
+.page-title span {
+    color: #9990ff;
+}
+
+.page-description {
+    color: #929db5;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+/* CARDS */
+
+.card {
+    background: #11182a;
+    border: 1px solid #293550;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.card-description {
+    color: #929db5;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* DASHBOARD */
+
+.welcome-card {
+    background: linear-gradient(
+        120deg,
+        #22214c,
+        #172b4c,
+        #11182a
+    );
+    border: 1px solid #45417c;
+    border-radius: 17px;
+    padding: 34px;
+    margin-bottom: 25px;
+}
+
+.welcome-card h1 {
+    font-size: 29px;
+    margin-bottom: 13px;
+}
+
+.welcome-card h1 span {
+    color: #a99fff;
+}
+
+.welcome-card p {
+    color: #b5bfd4;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.dashboard-card {
+    background: #11182a;
+    border: 1px solid #293550;
+    border-radius: 14px;
+    padding: 22px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    border-color: #8175ff;
+}
+
+.feature-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: rgba(143,132,255,0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    margin-bottom: 17px;
+}
+
+.dashboard-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.dashboard-card p {
+    color: #929db5;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* UPLOAD */
+
+.upload-area {
+    border: 1px dashed #59618b;
+    background: #171f32;
+    border-radius: 13px;
+    padding: 38px 20px;
+    text-align: center;
+}
+
+.upload-icon {
+    font-size: 37px;
+    margin-bottom: 13px;
+}
+
+.upload-area p {
+    color: #aeb7cc;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+input[type="file"] {
+    max-width: 100%;
+    color: #aeb7cc;
+    font-size: 12px;
+    margin-bottom: 17px;
+}
+
+.document-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #171f32;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 18px;
+    color: #aeb7cc;
+    font-size: 12px;
+    flex-wrap: wrap;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    background: #7a849c;
+    border-radius: 50%;
+}
+
+.dot.active {
+    background: #42d99b;
+    box-shadow: 0 0 10px #42d99b;
+}
+
+/* INPUTS */
+
+textarea,
+.text-input {
+    width: 100%;
+    background: #171f32;
+    border: 1px solid #303b54;
+    color: white;
+    border-radius: 9px;
+    padding: 13px;
+    outline: none;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+textarea:focus,
+.text-input:focus {
+    border-color: #8b80ff;
+}
+
+textarea::placeholder,
+.text-input::placeholder {
+    color: #69758e;
+}
+
+/* BUTTONS */
+
+.primary-btn {
+    background: linear-gradient(100deg, #7668ed, #527ef4);
+    color: white;
+    border: none;
+    padding: 12px 21px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(105,104,240,0.25);
+}
+
+.primary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* RESULTS */
+
+.result {
+    display: none;
+    margin-top: 20px;
+    padding: 24px;
+    background: #111a2d;
+    border: 1px solid #303b54;
+    border-radius: 12px;
+    color: #d5d9e7;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.result h4 {
+    color: #a99fff;
+    font-size: 15px;
+    margin-bottom: 18px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #303b54;
+}
+
+/* FORMATTED ANSWERS */
+
+.answer-section {
+    margin-bottom: 23px;
+}
+
+.answer-heading {
+    color: #a99fff;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding: 11px 13px;
+    background: rgba(129,117,255,0.09);
+    border-left: 3px solid #8175ff;
+    border-radius: 5px;
+}
+
+.answer-paragraph {
+    color: #d5dbea;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 12px;
+}
+
+.answer-list {
+    padding-left: 25px;
+    margin: 10px 0 17px;
+    color: #d5dbea;
+}
+
+.answer-list li {
+    font-size: 13px;
+    line-height: 1.9;
+    padding-left: 6px;
+    margin-bottom: 9px;
+}
+
+.answer-paragraph strong,
+.answer-list strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.answer-example {
+    background: rgba(70,130,255,0.08);
+    border: 1px solid rgba(82,126,244,0.3);
+    padding: 15px;
+    border-radius: 9px;
+    margin: 12px 0;
+}
+
+.answer-conclusion {
+    background: rgba(66,217,155,0.07);
+    border: 1px solid rgba(66,217,155,0.22);
+    padding: 15px;
+    border-radius: 9px;
+    margin-top: 12px;
+}
+
+/* SOURCE VERIFICATION */
+/* TABLE FORMATTING */
+
+.answer-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 18px 0;
+    border: 1px solid #303b54;
+    border-radius: 9px;
+}
+
+.answer-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 350px;
+}
+
+.answer-table th {
+    background: #252c49;
+    color: #b5aaff;
+    text-align: left;
+    padding: 13px;
+}
+
+.answer-table td {
+    padding: 13px;
+    border-top: 1px solid #303b54;
+    color: #d5dbea;
+}
+
+.answer-table tr:nth-child(even) {
+    background: #171f32;
+}
+
+/* CODE BLOCK FORMATTING */
+
+.answer-code {
+    background: #080d19;
+    border: 1px solid #303b54;
+    border-radius: 9px;
+    padding: 18px;
+    margin: 15px 0;
+    overflow-x: auto;
+}
+
+.answer-code pre {
+    color: #a9c7ff;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre;
+}
+
+.answer-inline-code {
+    background: #252c49;
+    color: #b5aaff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+}
+.source-item {
+    background: #202a40;
+    border-left: 3px solid #8175ff;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: #b8c1d6;
+    white-space: pre-wrap;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.source-label {
+    color: #a99fff;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+/* STATUS */
+
+.status {
+    display: none;
+    margin-top: 17px;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.status.success {
+    display: block;
+    color: #70e4b0;
+    background: rgba(42,190,130,0.1);
+    border: 1px solid rgba(42,190,130,0.2);
+}
+
+.status.error {
+    display: block;
+    color: #ff8999;
+    background: rgba(255,80,100,0.1);
+    border: 1px solid rgba(255,80,100,0.2);
+}
+
+.status.info {
+    display: block;
+    color: #b5baff;
+    background: rgba(110,105,255,0.1);
+}
+
+/* COMPARISON */
+
+.coming-soon {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.coming-soon .feature-icon {
+    margin: 0 auto 20px;
+}
+
+.coming-soon h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.coming-soon p {
+    color: #929db5;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* CHAT HISTORY */
+
+.history-card {
+    background: #171f32;
+    border: 1px solid #303b54;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 16px;
+}
+
+.history-date {
+    color: #929db5;
+    font-size: 11px;
+    margin-bottom: 14px;
+}
+
+.history-question {
+    color: #d5dbea;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 12px 0 20px;
+    overflow-wrap: anywhere;
+}
+
+.history-answer {
+    border-top: 1px solid #303b54;
+    padding-top: 16px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #69758e;
+    font-size: 11px;
+    padding: 25px;
+    border-top: 1px solid #26314a;
+    margin-top: 35px;
+}
+
+/* MOBILE */
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    color: white;
+    border: 1px solid #39445f;
+    border-radius: 7px;
+    padding: 8px 11px;
+    font-size: 17px;
+}
+
+@media(max-width: 850px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: 0.3s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-area {
+        margin-left: 0;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .topbar {
+        padding: 0 18px;
+    }
+
+    .content {
+        padding: 25px 18px;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-title {
+        font-size: 25px;
+    }
+
+    .welcome-card {
+        padding: 23px;
+    }
+
+    .welcome-card h1 {
+        font-size: 23px;
+    }
+
+    .topbar-right {
+        display: none;
+    }
+
+    .result {
+        padding: 16px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="logo">▤</div>
+        <div>Docu<span>Mind</span></div>
+    </div>
+
+    <div class="nav-heading">WORKSPACE</div>
+
+    <nav class="nav-menu">
+
+        <button class="nav-item active" onclick="showPage('dashboard', this)">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </button>
+
+        <button class="nav-item" onclick="showPage('upload', this)">
+            <span class="nav-icon">☁</span>
+            Upload Document
+        </button>
+
+        <button class="nav-item" onclick="showPage('ask', this)">
+            <span class="nav-icon">✦</span>
+            Ask Your Document
+        </button>
+
+        <button class="nav-item" onclick="showPage('summary', this)">
+            <span class="nav-icon">▤</span>
+            Smart Summary
+        </button>
+
+        <button class="nav-item" onclick="showPage('explain', this)">
+            <span class="nav-icon">◇</span>
+            Explain Simply
+        </button>
+
+        <button class="nav-item" onclick="showPage('sources', this)">
+            <span class="nav-icon">✓</span>
+            Source Verification
+        </button>
+
+        <button class="nav-item" onclick="showPage('compare', this)">
+            <span class="nav-icon">⇄</span>
+            Document Comparison
+        </button>
+
+        <button class="nav-item" onclick="showPage('history', this)">
+            <span class="nav-icon">◷</span>
+            Chat History
+        </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <div class="profile">
+
+            <div class="avatar" id="userAvatar">U</div>
+
+            <div class="profile-info">
+                <div id="userName">Loading...</div>
+                <p>Personal Workspace</p>
+            </div>
+
+        </div>
+
+        <button class="logout-btn" onclick="logout()">
+            ↗ &nbsp; Logout
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN AREA -->
+
+<div class="main-area">
+
+    <header class="topbar">
+
+        <div style="display:flex;align-items:center;gap:13px;">
+
+            <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+            <div class="topbar-title" id="topbarTitle">
+                Dashboard
+            </div>
+
+        </div>
+
+        <div class="topbar-right">
+            AI-Powered Document Workspace
+        </div>
+
+    </header>
+
+
+    <main class="content">
+
+        <!-- DASHBOARD -->
+
+        <section class="page active" id="dashboard">
+
+            <div class="tag">YOUR AI DOCUMENT WORKSPACE</div>
+
+            <div class="welcome-card">
+
+                <h1>
+                    Welcome to your <span>intelligent workspace.</span>
+                </h1>
+
+                <p>
+                    Upload documents, ask questions, discover insights
+                    and understand information with the help of AI.
+                    Everything you need is available in one place.
+                </p>
+
+            </div>
+
+            <div class="tag">EXPLORE YOUR TOOLS</div>
+
+            <h2 style="font-size:20px;margin-bottom:18px;">
+                What would you like to do today?
+            </h2>
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card" onclick="showPage('upload')">
+                    <div class="feature-icon">☁</div>
+                    <h3>Upload Document</h3>
+                    <p>Upload a PDF and let DocuMind understand its contents.</p>
+                </div>
+
+                <div class="dashboard-card" onclick="showPage('ask')">
+                    <div class="feature-icon">✦</div>
+                    <h3>Ask Your Document</h3>
+                    <p>Ask questions and receive answers grounded in your PDF.</p>
+                </div>
+
+                <div class="dashboard-card" onclick="showPage('summary')">
+                    <div class="feature-icon">▤</div>
+                    <h3>Smart Summary</h3>
+                    <p>Discover the main ideas and important points quickly.</p>
+                </div>
+
+                <div class="dashboard-card" onclick="showPage('explain')">
+                    <div class="feature-icon">◇</div>
+                    <h3>Explain Simply</h3>
+                    <p>Understand difficult topics through simple explanations.</p>
+                </div>
+
+                <div class="dashboard-card" onclick="showPage('sources')">
+                    <div class="feature-icon">✓</div>
+                    <h3>Source Verification</h3>
+                    <p>Check the document passages supporting AI answers.</p>
+                </div>
+
+                <div class="dashboard-card" onclick="showPage('compare')">
+                    <div class="feature-icon">⇄</div>
+                    <h3>Document Comparison</h3>
+                    <p>Compare information across documents. Coming soon.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- UPLOAD -->
+
+        <section class="page" id="upload">
+
+            <div class="tag">DOCUMENT MANAGEMENT</div>
+
+            <h1 class="page-title">Upload your <span>document.</span></h1>
+
+            <p class="page-description">
+                Upload a PDF to begin exploring its contents with AI.
+            </p>
+
+            <div class="card">
+
+                <h3>Select your PDF document</h3>
+
+                <p class="card-description">
+                    Choose a PDF file from your device. DocuMind will extract
+                    its text and prepare it for intelligent question answering.
+                </p>
+
+                <div class="upload-area">
+
+                    <div class="upload-icon">☁</div>
+
+                    <p>Select a PDF document from your device</p>
+
+                    <input type="file" id="pdfFile" accept=".pdf,application/pdf">
+
+                    <br>
+
+                    <button class="primary-btn" id="uploadBtn" onclick="uploadPDF()">
+                        Upload Document →
+                    </button>
+
+                </div>
+
+                <div id="uploadStatus" class="status"></div>
+
+                <div class="document-status">
+
+                    <div class="dot" id="statusIndicator"></div>
+
+                    <span id="statusTitle">No document uploaded</span>
+
+                    <span id="statusSubtitle"></span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ASK -->
+
+        <section class="page" id="ask">
+
+            <div class="tag">INTELLIGENT QUESTION ANSWERING</div>
+
+            <h1 class="page-title">Ask your <span>document.</span></h1>
+
+            <p class="page-description">
+                Ask questions about your uploaded PDF and receive
+                relevant answers based on its contents.
+            </p>
+
+            <div class="card">
+
+                <h3>What would you like to know?</h3>
+
+                <p class="card-description">
+                    Enter a question related to your uploaded document.
+                </p>
+
+                <textarea
+                    id="question"
+                    placeholder="Example: What is the main topic of this document?"
+                ></textarea>
+
+                <button class="primary-btn" id="askBtn" onclick="askQuestion()">
+                    Ask AI →
+                </button>
+
+                <div class="result" id="answerResult">
+
+                    <h4>✦ AI Answer</h4>
+
+                    <div id="answerText"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUMMARY -->
+
+        <section class="page" id="summary">
+
+            <div class="tag">SMART DOCUMENT ANALYSIS</div>
+
+            <h1 class="page-title">Smart <span>Summary.</span></h1>
+
+            <p class="page-description">
+                Save time by understanding the important information
+                in your document.
+            </p>
+
+            <div class="card">
+
+                <h3>Generate document summary</h3>
+
+                <p class="card-description">
+                    Get the main topic, important points, key concepts
+                    and conclusion of your PDF.
+                </p>
+
+                <button class="primary-btn" id="summaryBtn" onclick="generateSummary()">
+                    Generate Summary →
+                </button>
+
+                <div class="result" id="summaryResult">
+
+                    <h4>▤ Document Summary</h4>
+
+                    <div id="summaryText"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPLAIN -->
+
+        <section class="page" id="explain">
+
+            <div class="tag">PERSONALIZED LEARNING</div>
+
+            <h1 class="page-title">Explain <span>Simply.</span></h1>
+
+            <p class="page-description">
+                Turn complex information into easy explanations
+                with real-life examples.
+            </p>
+
+            <div class="card">
+
+                <h3>Which topic would you like to understand?</h3>
+
+                <p class="card-description">
+                    Enter a topic from your uploaded PDF.
+                </p>
+
+                <input
+                    type="text"
+                    class="text-input"
+                    id="topic"
+                    placeholder="Example: Semaphore, Machine Learning..."
+                >
+
+                <button class="primary-btn" id="explainBtn" onclick="explainTopic()">
+                    Explain Topic →
+                </button>
+
+                <div class="result" id="explainResult">
+
+                    <h4>◇ Simple Explanation</h4>
+
+                    <div id="explanationText"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SOURCES -->
+
+        <section class="page" id="sources">
+
+            <div class="tag">TRANSPARENCY & TRUST</div>
+
+            <h1 class="page-title">Source <span>Verification.</span></h1>
+
+            <p class="page-description">
+                See which passages from your uploaded document
+                support the answers generated by AI.
+            </p>
+
+            <div class="card">
+
+                <h3>Supporting document passages</h3>
+
+                <p class="card-description">
+                    Ask a question first. The relevant source passages
+                    will appear here automatically.
+                </p>
+
+                <div id="sourceList">
+
+                    <div class="result" style="display:block;">
+                        No sources available yet.
+                        Ask a question using Ask Your Document to view supporting passages.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPARISON -->
+
+        <section class="page" id="compare">
+
+            <div class="tag">ADVANCED DOCUMENT ANALYSIS</div>
+
+            <h1 class="page-title">Document <span>Comparison.</span></h1>
+
+            <p class="page-description">
+                Compare two documents to discover similarities,
+                differences and important changes.
+            </p>
+
+            <div class="card coming-soon">
+
+                <div class="feature-icon">⇄</div>
+
+                <h3>Document Comparison</h3>
+
+                <p>
+                    This feature will allow you to upload two PDFs
+                    and analyze their similarities and differences.
+                </p>
+
+                <p style="margin-top:12px;color:#a99fff;">
+                    Feature under development
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHAT HISTORY -->
+
+        <section class="page" id="history">
+
+            <div class="tag">YOUR PREVIOUS CONVERSATIONS</div>
+
+            <h1 class="page-title">Chat <span>History.</span></h1>
+
+            <p class="page-description">
+                View your previously asked questions and AI-generated answers.
+            </p>
+
+            <div class="card">
+
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap;">
+
+                    <h3>Previous Conversations</h3>
+
+                    <button class="primary-btn" onclick="clearChatHistory()">
+                        Clear History
+                    </button>
+
+                </div>
+
+                <div id="chatHistoryList" style="margin-top:20px;">
+
+                    <p style="color:#929db5;font-size:13px;">
+                        No conversations yet.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 DocuMind | Intelligent Document Assistant
+    </footer>
+
+</div>
+
+
+<script>
+
+// ======================================
+// AUTHENTICATION AND CHAT STORAGE
+// ======================================
+
+let currentUser = null;
+let latestSources = [];
+
+let chatHistory = [];
+
+try {
+    chatHistory = JSON.parse(
+        localStorage.getItem("docuMindChatHistory")
+    ) || [];
+} catch (error) {
+    chatHistory = [];
+}
+
+
+// Save a conversation
+
+function saveChat(question, answer) {
+
+    const chat = {
+        question: question,
+        answer: answer,
+        date: new Date().toLocaleString()
+    };
+
+    chatHistory.push(chat);
+
+    localStorage.setItem(
+        "docuMindChatHistory",
+        JSON.stringify(chatHistory)
+    );
+
+}
+
+
+// ======================================
+// AUTHENTICATION
+// ======================================
+
+async function checkAuthentication() {
+
+    try {
+
+        const response = await fetch("/api/me", {
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            window.location.replace("/");
+            return;
+        }
+
+        currentUser = await response.json();
+
+        document.getElementById("userName").textContent =
+            currentUser.name;
+
+        document.getElementById("userAvatar").textContent =
+            currentUser.name.charAt(0).toUpperCase();
+
+    } catch (error) {
+
+        window.location.replace("/");
+
+    }
+
+}
+
+
+// ======================================
+// PAGE NAVIGATION
+// ======================================
+
+function showPage(pageId, button) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    const selectedPage = document.getElementById(pageId);
+
+    if (!selectedPage) return;
+
+    selectedPage.classList.add("active");
+
+    if (button) {
+
+        button.classList.add("active");
+
+    } else {
+
+        document.querySelectorAll(".nav-item").forEach(item => {
+
+            if (
+                item.getAttribute("onclick") &&
+                item.getAttribute("onclick").includes("'" + pageId + "'")
+            ) {
+                item.classList.add("active");
+            }
+
+        });
+
+    }
+
+    const titles = {
+
+        dashboard: "Dashboard",
+        upload: "Upload Document",
+        ask: "Ask Your Document",
+        summary: "Smart Summary",
+        explain: "Explain Simply",
+        sources: "Source Verification",
+        compare: "Document Comparison",
+        history: "Chat History"
+
+    };
+
+    document.getElementById("topbarTitle").textContent =
+        titles[pageId];
+
+    document.getElementById("sidebar").classList.remove("open");
+
+    // Automatically load chat history
+    if (pageId === "history") {
+        displayChatHistory();
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// ======================================
+// MOBILE SIDEBAR
+// ======================================
+
+function toggleSidebar() {
+
+    document.getElementById("sidebar").classList.toggle("open");
+
+}
+
+
+// ======================================
+// LOGOUT
+// ======================================
+
+async function logout() {
+
+    try {
+
+        const response = await fetch("/api/logout", {
+
+            method: "POST",
+
+            credentials: "same-origin"
+
+        });
+
+        if (!response.ok) {
+            throw new Error("Logout failed.");
+        }
+
+        window.location.replace("/");
+
+    } catch (error) {
+
+        alert("Unable to log out. Please try again.");
+
+    }
+
+}
+
+
+// ======================================
+// API RESPONSE HANDLING
+// ======================================
+
+async function readResponse(response) {
+
+    const text = await response.text();
+
+    let data;
+
+    try {
+
+        data = JSON.parse(text);
+
+    } catch {
+
+        throw new Error("Unexpected server response.");
+
+    }
+
+    if (response.status === 401) {
+
+        window.location.replace("/");
+
+        throw new Error("Session expired. Please log in again.");
+
+    }
+
+    if (!response.ok) {
+
+        throw new Error(data.message || "Something went wrong.");
+
+    }
+
+    return data;
+
+}
+
+
+// ======================================
+// HTML SECURITY
+// ======================================
+
+function escapeHTML(text) {
+
+    return String(text).replace(/[&<>"']/g, function(char) {
+
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+
+    });
+
+}
+
+
+// ======================================
+// INLINE TEXT FORMATTING
+// ======================================
+
+function formatInline(text) {
+
+    let safe = escapeHTML(text);
+
+    safe = safe.replace(
+        /\*\*(.*?)\*\*/g,
+        "<strong>$1</strong>"
+    );
+
+    return safe;
+
+}
+
+
+// ======================================
+// AI ANSWER FORMATTER
+// ======================================
+
+function formatAnswer(answer) {
+    if (!answer) {
+        return "<p class='answer-paragraph'>No answer received.</p>";
+    }
+
+    const lines = String(answer).split("\n");
+    let html = "";
+    let listType = "";
+    let inCodeBlock = false;
+    let codeLines = [];
+    let tableRows = [];
+
+    function closeList() {
+        if (listType === "ul") html += "</ul>";
+        if (listType === "ol") html += "</ol>";
+        listType = "";
+    }
+
+    function closeCodeBlock() {
+        html += `
+            <div class="answer-code">
+                <pre>${escapeHTML(codeLines.join("\n"))}</pre>
+            </div>
+        `;
+        codeLines = [];
+        inCodeBlock = false;
+    }
+
+    function closeTable() {
+        if (tableRows.length === 0) return;
+
+        const rows = tableRows.filter(row =>
+            !/^\s*\|?[\s:|-]+\|?\s*$/.test(row)
+        );
+
+        if (rows.length > 0) {
+            const parseCells = row =>
+                row.trim()
+                    .replace(/^\|/, "")
+                    .replace(/\|$/, "")
+                    .split("|")
+                    .map(cell => cell.trim());
+
+            const headers = parseCells(rows[0]);
+
+            html += `
+                <div class="answer-table-wrapper">
+                    <table class="answer-table">
+                        <thead><tr>
+            `;
+
+            headers.forEach(header => {
+                html += `<th>${formatInline(header)}</th>`;
+            });
+
+            html += "</tr></thead><tbody>";
+
+            rows.slice(1).forEach(row => {
+                const cells = parseCells(row);
+
+                html += "<tr>";
+
+                cells.forEach(cell => {
+                    html += `<td>${formatInline(cell)}</td>`;
+                });
+
+                html += "</tr>";
+            });
+
+            html += "</tbody></table></div>";
+        }
+
+        tableRows = [];
+    }
+
+    for (let i = 0; i < lines.length; i++) {
+        let line = lines[i].trim();
+
+        // CODE BLOCKS
+        if (line.startsWith("```")) {
+            if (inCodeBlock) {
+                closeCodeBlock();
+            } else {
+                closeList();
+                closeTable();
+                inCodeBlock = true;
+            }
+            continue;
+        }
+
+        if (inCodeBlock) {
+            codeLines.push(lines[i]);
+            continue;
+        }
+
+        // TABLES
+        if (line.startsWith("|") && line.endsWith("|")) {
+            closeList();
+            tableRows.push(line);
+            continue;
+        } else {
+            closeTable();
+        }
+
+        if (!line) {
+            closeList();
+            continue;
+        }
+
+        // MARKDOWN HEADINGS
+        const markdownHeading = line.match(/^#{1,3}\s+(.+)$/);
+
+        if (markdownHeading) {
+            closeList();
+
+            html += `
+                <h3 class="answer-heading">
+                    ${formatInline(markdownHeading[1])}
+                </h3>
+            `;
+            continue;
+        }
+
+        // SECTION HEADINGS
+const heading = line.match(
+    /^(?:\d+[\.\)]\s*)?(DIRECT ANSWER|INTRODUCTION|DETAILED EXPLANATION|KEY POINTS|EXAMPLE|CONCLUSION)\s*:?\s*$/i
+);
+
+if (heading) {
+    closeList();
+
+    html += `
+        <h3 class="answer-heading">
+            ${escapeHTML(heading[1].toUpperCase())}
+        </h3>
+    `;
+    continue;
+}
+
+// REMOVE UNWANTED BULLET FROM SIMPLE SECTIONS
+if (/^[-•*]\s+/.test(line)) {
+    const currentSection = html.match(
+        /<h3 class="answer-heading">\s*(DIRECT ANSWER|INTRODUCTION|DETAILED EXPLANATION|KEY POINTS|EXAMPLE|CONCLUSION)\s*<\/h3>\s*$/
+    );
+
+    if (
+        currentSection &&
+        ["DIRECT ANSWER", "INTRODUCTION", "EXAMPLE", "CONCLUSION"]
+            .includes(currentSection[1])
+    ) {
+        closeList();
+
+        html += `
+            <p class="answer-paragraph">
+                ${formatInline(line.replace(/^[-•*]\s+/, ""))}
+            </p>
+        `;
+        continue;
+    }
+}
+
+        // BULLET POINTS
+        if (/^[-•*]\s+/.test(line)) {
+            if (listType !== "ul") {
+                closeList();
+                html += '<ul class="answer-list">';
+                listType = "ul";
+            }
+
+            html += `
+                <li>
+                    ${formatInline(line.replace(/^[-•*]\s+/, ""))}
+                </li>
+            `;
+            continue;
+        }
+
+        // NUMBERED LISTS
+        if (/^\d+[\.\)]\s+/.test(line)) {
+            if (listType !== "ol") {
+                closeList();
+                html += '<ol class="answer-list">';
+                listType = "ol";
+            }
+
+            html += `
+                <li>
+                    ${formatInline(line.replace(/^\d+[\.\)]\s+/, ""))}
+                </li>
+            `;
+            continue;
+        }
+
+        // NORMAL PARAGRAPHS
+        closeList();
+
+        html += `
+            <p class="answer-paragraph">
+                ${formatInline(line)}
+            </p>
+        `;
+    }
+
+    closeList();
+    closeTable();
+
+    if (inCodeBlock) {
+        closeCodeBlock();
+    }
+
+    return html;
+}
+
+// ======================================
+// STATUS MESSAGE
+// ======================================
+
+function showStatus(id, message, type) {
+
+    const element = document.getElementById(id);
+
+    element.textContent = message;
+
+    element.className = "status " + type;
+
+}
+
+
+// ======================================
+// UPLOAD PDF
+// ======================================
+
+async function uploadPDF() {
+
+    const fileInput = document.getElementById("pdfFile");
+
+    const file = fileInput.files[0];
+
+    if (!file) {
+
+        showStatus(
+            "uploadStatus",
+            "Please select a PDF first.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    if (
+        file.type !== "application/pdf" &&
+        !file.name.toLowerCase().endsWith(".pdf")
+    ) {
+
+        showStatus(
+            "uploadStatus",
+            "Only PDF files are allowed.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const button = document.getElementById("uploadBtn");
+
+    const formData = new FormData();
+
+    formData.append("pdf", file);
+
+    button.disabled = true;
+
+    button.textContent = "Processing PDF...";
+
+    showStatus(
+        "uploadStatus",
+        "Reading document and creating embeddings...",
+        "info"
+    );
+
+    try {
+
+        const response = await fetch("/api/upload", {
+
+            method: "POST",
+
+            credentials: "same-origin",
+
+            body: formData
+
+        });
+
+        const data = await readResponse(response);
+
+        latestSources = [];
+
+        document.getElementById("sourceList").innerHTML = `
+            <div class="result" style="display:block;">
+                Upload a document and ask a question to view its sources.
+            </div>
+        `;
+
+        document.getElementById("answerResult").style.display = "none";
+
+        showStatus(
+            "uploadStatus",
+            "Upload successful! " + data.filename +
+            " | Pages: " + data.pages +
+            " | Chunks: " + data.chunks,
+            "success"
+        );
+
+        document.getElementById("statusTitle").textContent =
+            "Document ready: " + data.filename;
+
+        document.getElementById("statusSubtitle").textContent =
+            " | " + data.chunks + " chunks";
+
+        document.getElementById("statusIndicator").classList.add("active");
+
+    } catch (error) {
+
+        showStatus("uploadStatus", error.message, "error");
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent = "Upload Document →";
+
+    }
+
+}
+
+
+// ======================================
+// ASK YOUR DOCUMENT
+// ======================================
+
+async function askQuestion() {
+
+    const question = document.getElementById("question").value.trim();
+
+    if (!question) {
+
+        alert("Please enter a question.");
+
+        return;
+
+    }
+
+    const button = document.getElementById("askBtn");
+
+    const answerText = document.getElementById("answerText");
+
+    document.getElementById("answerResult").style.display = "block";
+
+    answerText.textContent = "Finding the answer...";
+
+    button.disabled = true;
+
+    try {
+
+        const response = await fetch("/api/ask", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            credentials: "same-origin",
+
+            body: JSON.stringify({
+                question: question
+            })
+
+        });
+
+        const data = await readResponse(response);
+
+        answerText.innerHTML = formatAnswer(data.answer);
+
+        // Save the question and answer
+        saveChat(question, data.answer);
+
+        latestSources = data.sources || [];
+
+        displaySources();
+
+    } catch (error) {
+
+        answerText.textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+}
+
+
+// ======================================
+// SOURCE VERIFICATION
+// ======================================
+
+function displaySources() {
+
+    const sourceList = document.getElementById("sourceList");
+
+    if (!latestSources || latestSources.length === 0) {
+
+        sourceList.innerHTML = `
+            <div class="result" style="display:block;">
+                No supporting passages were found.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    let html = "";
+
+    latestSources.forEach(source => {
+
+        const score = Number(source.score);
+
+        const similarity = Number.isFinite(score)
+            ? (score * 100).toFixed(1)
+            : "N/A";
+
+        html += `
+
+            <div class="source-item">
+
+                <div class="source-label">
+                    Source Chunk ${escapeHTML(source.chunkNumber)}
+                    | Page ${escapeHTML(source.pageNumber || "N/A")}
+                    | Similarity: ${similarity}%
+                </div>
+
+                ${escapeHTML(source.text)}
+
+            </div>
+
+        `;
+
+    });
+
+    sourceList.innerHTML = html;
+
+}
+
+
+// ======================================
+// SMART SUMMARY
+// ======================================
+
+async function generateSummary() {
+
+    const button = document.getElementById("summaryBtn");
+
+    const summaryText = document.getElementById("summaryText");
+
+    document.getElementById("summaryResult").style.display = "block";
+
+    summaryText.textContent = "Generating summary...";
+
+    button.disabled = true;
+
+    try {
+
+        const response = await fetch("/api/summary", {
+
+            method: "POST",
+
+            credentials: "same-origin"
+
+        });
+
+        const data = await readResponse(response);
+
+        summaryText.innerHTML = formatAnswer(data.summary);
+
+    } catch (error) {
+
+        summaryText.textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+}
+
+
+// ======================================
+// EXPLAIN SIMPLY
+// ======================================
+
+async function explainTopic() {
+
+    const topic = document.getElementById("topic").value.trim();
+
+    if (!topic) {
+
+        alert("Please enter a topic.");
+
+        return;
+
+    }
+
+    const button = document.getElementById("explainBtn");
+
+    const explanationText =
+        document.getElementById("explanationText");
+
+    document.getElementById("explainResult").style.display = "block";
+
+    explanationText.textContent = "Preparing a simple explanation...";
+
+    button.disabled = true;
+
+    try {
+
+        const response = await fetch("/api/explain", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            credentials: "same-origin",
+
+            body: JSON.stringify({
+                topic: topic
+            })
+
+        });
+
+        const data = await readResponse(response);
+
+        explanationText.innerHTML = formatAnswer(data.explanation);
+
+    } catch (error) {
+
+        explanationText.textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+}
+
+
+// ======================================
+// DISPLAY CHAT HISTORY
+// ======================================
+
+function displayChatHistory() {
+
+    const historyList = document.getElementById("chatHistoryList");
+
+    if (chatHistory.length === 0) {
+
+        historyList.innerHTML = `
+            <p style="color:#929db5;font-size:13px;">
+                No conversations yet. Ask a question to get started!
+            </p>
+        `;
+
+        return;
+
+    }
+
+    let html = "";
+
+    // Display newest conversation first
+
+    chatHistory.slice().reverse().forEach((chat, index) => {
+
+        html += `
+
+            <div class="history-card">
+
+                <p class="history-date">
+                    ${escapeHTML(chat.date)}
+                </p>
+
+                <h3 style="color:#a99fff;">
+                    Question ${chatHistory.length - index}
+                </h3>
+
+                <p class="history-question">
+                    ${escapeHTML(chat.question)}
+                </p>
+
+                <h3 style="color:#a99fff;">
+                    AI Answer
+                </h3>
+
+                <div class="history-answer">
+                    ${formatAnswer(chat.answer)}
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+    historyList.innerHTML = html;
+
+}
+
+
+// ======================================
+// CLEAR CHAT HISTORY
+// ======================================
+
+function clearChatHistory() {
+
+    if (!confirm("Are you sure you want to clear all chat history?")) {
+        return;
+    }
+
+    chatHistory = [];
+
+    localStorage.removeItem("docuMindChatHistory");
+
+    displayChatHistory();
+
+}
+
+
+// ======================================
+// START APPLICATION
+// ======================================
+
+checkAuthentication();
+
+</script>
+
+</body>
+</html>

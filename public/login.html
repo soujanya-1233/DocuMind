@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DocuMind | Welcome</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #090d1b;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #11182a;
+            border: 1px solid #27314a;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        /* LEFT SIDE */
+
+        .left {
+            padding: 55px;
+            background:
+                radial-gradient(circle at 20% 20%, #34318b 0%, transparent 45%),
+                linear-gradient(145deg, #171c42, #11182a 75%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #8175ff, #4d8dff);
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(110, 105, 255, 0.3);
+        }
+
+        .logo svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+        }
+
+        .brand-name span {
+            color: #9990ff;
+        }
+
+        .hero {
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 43px;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #9990ff;
+        }
+
+        .hero p {
+            color: #a7b0c7;
+            line-height: 1.8;
+            font-size: 14px;
+            max-width: 370px;
+        }
+
+        .features {
+            margin-top: 35px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #d4d9e9;
+            font-size: 13px;
+        }
+
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(143, 132, 255, 0.15);
+            border: 1px solid rgba(143, 132, 255, 0.25);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a99fff;
+        }
+
+        .left-footer {
+            color: #75809b;
+            font-size: 11px;
+            margin-top: 50px;
+        }
+
+        /* RIGHT SIDE */
+
+        .right {
+            padding: 55px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 360px;
+            margin: auto;
+        }
+
+        .form-container h2 {
+            font-size: 29px;
+            margin-bottom: 10px;
+            letter-spacing: -0.8px;
+        }
+
+        .subtitle {
+            color: #8e9ab3;
+            font-size: 13px;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #d5d9e7;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #303b54;
+            background: #171f32;
+            border-radius: 10px;
+            color: white;
+            font-size: 13px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input::placeholder {
+            color: #69758e;
+        }
+
+        input:focus {
+            border-color: #8b80ff;
+            box-shadow: 0 0 0 3px rgba(139, 128, 255, 0.12);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #9990ff;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .main-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(100deg, #7668ed, #527ef4);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(105, 104, 240, 0.3);
+        }
+
+        .main-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .switch-text {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #8e9ab3;
+        }
+
+        .switch-text button {
+            background: none;
+            border: none;
+            color: #a49aff;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .message {
+            display: none;
+            padding: 12px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .message.success {
+            display: block;
+            background: rgba(42, 190, 130, 0.12);
+            color: #67e2ae;
+            border: 1px solid rgba(42, 190, 130, 0.25);
+        }
+
+        .message.error {
+            display: block;
+            background: rgba(255, 80, 100, 0.1);
+            color: #ff8b9a;
+            border: 1px solid rgba(255, 80, 100, 0.2);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .terms {
+            color: #69758e;
+            text-align: center;
+            font-size: 10px;
+            margin-top: 30px;
+            line-height: 1.7;
+        }
+
+        @media(max-width: 800px) {
+
+            .container {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+            }
+
+            .left {
+                padding: 30px;
+            }
+
+            .hero {
+                margin-top: 45px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .features {
+                display: none;
+            }
+
+            .left-footer {
+                margin-top: 30px;
+            }
+
+            .right {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="left">
+
+            <div class="brand">
+
+                <div class="logo">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="white" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+
+                        <path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/>
+
+                        <path d="M14 3.5V8h4"/>
+
+                        <path d="M8 12h7M8 15.5h7"/>
+
+                        <path d="m17 12 .7 1.5 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7Z"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="brand-name">
+                    Docu<span>Mind</span>
+                </div>
+
+            </div>
+
+
+            <div class="hero">
+
+                <h1>
+                    Your documents.<br>
+                    Your knowledge.<br>
+                    <span>One intelligent space.</span>
+                </h1>
+
+                <p>
+                    Understand documents in a smarter way.
+                    Upload, explore, summarize and discover
+                    information with your AI-powered assistant.
+                </p>
+
+
+                <div class="features">
+
+                    <div class="feature">
+
+                        <div class="feature-icon">✦</div>
+
+                        Ask questions about your documents
+
+                    </div>
+
+                    <div class="feature">
+
+                        <div class="feature-icon">▤</div>
+
+                        Generate intelligent summaries
+
+                    </div>
+
+                    <div class="feature">
+
+                        <div class="feature-icon">◇</div>
+
+                        Understand complex topics simply
+
+                    </div>
+
+                    <div class="feature">
+
+                        <div class="feature-icon">✓</div>
+
+                        Verify answers using document sources
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="left-footer">
+                © 2026 DocuMind. Intelligent document assistance.
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right">
+
+            <div class="form-container">
+
+                <!-- LOGIN FORM -->
+
+                <div id="loginForm">
+
+                    <h2>Welcome back!</h2>
+
+                    <p class="subtitle">
+                        Sign in to continue to your DocuMind workspace.
+                    </p>
+
+                    <div id="loginMessage" class="message"></div>
+
+                    <form id="loginFormElement">
+
+                        <div class="input-group">
+
+                            <label>Email Address</label>
+
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Password</label>
+
+                            <div class="password-box">
+
+                                <input
+                                    type="password"
+                                    id="loginPassword"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="show-password"
+                                    onclick="togglePassword('loginPassword', this)"
+                                >
+                                    Show
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <button type="submit" class="main-btn" id="loginBtn">
+                            Sign In →
+                        </button>
+
+                    </form>
+
+
+                    <div class="switch-text">
+
+                        Don't have an account?
+
+                        <button onclick="showRegister()">
+                            Create Account
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REGISTER FORM -->
+
+                <div id="registerForm" class="hidden">
+
+                    <h2>Create account</h2>
+
+                    <p class="subtitle">
+                        Join DocuMind and make your documents more useful.
+                    </p>
+
+                    <div id="registerMessage" class="message"></div>
+
+                    <form id="registerFormElement">
+
+                        <div class="input-group">
+
+                            <label>Full Name</label>
+
+                            <input
+                                type="text"
+                                id="registerName"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Email Address</label>
+
+                            <input
+                                type="email"
+                                id="registerEmail"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Password</label>
+
+                            <div class="password-box">
+
+                                <input
+                                    type="password"
+                                    id="registerPassword"
+                                    placeholder="Minimum 8 characters"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="show-password"
+                                    onclick="togglePassword('registerPassword', this)"
+                                >
+                                    Show
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Confirm Password</label>
+
+                            <div class="password-box">
+
+                                <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    placeholder="Re-enter your password"
+                                    autocomplete="new-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="show-password"
+                                    onclick="togglePassword('confirmPassword', this)"
+                                >
+                                    Show
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <button type="submit" class="main-btn" id="registerBtn">
+                            Create Account →
+                        </button>
+
+                    </form>
+
+
+                    <div class="switch-text">
+
+                        Already have an account?
+
+                        <button onclick="showLogin()">
+                            Sign In
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="terms">
+                    By continuing, you agree to use DocuMind responsibly.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // Switch to registration form
+
+        function showRegister() {
+
+            document.getElementById("loginForm").classList.add("hidden");
+
+            document.getElementById("registerForm").classList.remove("hidden");
+
+        }
+
+
+        // Switch to login form
+
+        function showLogin() {
+
+            document.getElementById("registerForm").classList.add("hidden");
+
+            document.getElementById("loginForm").classList.remove("hidden");
+
+        }
+
+
+        // Show or hide password
+
+        function togglePassword(id, button) {
+
+            const input = document.getElementById(id);
+
+            if (input.type === "password") {
+
+                input.type = "text";
+
+                button.textContent = "Hide";
+
+            } else {
+
+                input.type = "password";
+
+                button.textContent = "Show";
+
+            }
+
+        }
+
+
+        // Display messages
+
+        function showMessage(id, message, type) {
+
+            const box = document.getElementById(id);
+
+            box.textContent = message;
+
+            box.className = "message " + type;
+
+        }
+
+
+        // Safely read API response
+
+        async function readResponse(response) {
+
+            const text = await response.text();
+
+            try {
+
+                return JSON.parse(text);
+
+            } catch {
+
+                throw new Error("Server returned an unexpected response. Check the backend.");
+
+            }
+
+        }
+
+
+        // Registration
+
+        document.getElementById("registerFormElement")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const name = document.getElementById("registerName").value.trim();
+
+                const email = document.getElementById("registerEmail").value.trim();
+
+                const password = document.getElementById("registerPassword").value;
+
+                const confirmPassword = document.getElementById("confirmPassword").value;
+
+                const button = document.getElementById("registerBtn");
+
+                if (password !== confirmPassword) {
+
+                    showMessage("registerMessage", "Passwords do not match.", "error");
+
+                    return;
+                }
+
+                button.disabled = true;
+
+                button.textContent = "Creating account...";
+
+                try {
+
+                    const response = await fetch("/api/register", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            name,
+                            email,
+                            password
+                        })
+
+                    });
+
+                    const data = await readResponse(response);
+
+                    if (!response.ok) {
+                        throw new Error(data.error || "Registration failed.");
+                    }
+
+                    showMessage("registerMessage", data.message, "success");
+
+                    document.getElementById("registerFormElement").reset();
+
+                    setTimeout(() => {
+
+                        showLogin();
+
+                        document.getElementById("loginEmail").value = email;
+
+                        showMessage("loginMessage", "Account created! Please sign in.", "success");
+
+                    }, 1200);
+
+                } catch (error) {
+
+                    showMessage("registerMessage", error.message, "error");
+
+                } finally {
+
+                    button.disabled = false;
+
+                    button.textContent = "Create Account →";
+
+                }
+
+            });
+
+
+        // Login
+
+        document.getElementById("loginFormElement")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const email = document.getElementById("loginEmail").value.trim();
+
+                const password = document.getElementById("loginPassword").value;
+
+                const button = document.getElementById("loginBtn");
+
+                button.disabled = true;
+
+                button.textContent = "Signing in...";
+
+                try {
+
+                    const response = await fetch("/api/login", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            email,
+                            password
+                        })
+
+                    });
+
+                    const data = await readResponse(response);
+
+                    if (!response.ok) {
+                        throw new Error(data.error || "Login failed.");
+                    }
+
+                    showMessage("loginMessage", "Login successful! Welcome to DocuMind.", "success");
+
+                    window.location.href = "/index.html";
+
+                } catch (error) {
+
+                    showMessage("loginMessage", error.message, "error");
+
+                } finally {
+
+                    button.disabled = false;
+
+                    button.textContent = "Sign In →";
+
+                }
+
+            });
+
+
+        // Check existing session
+
+        async function checkSession() {
+
+            try {
+
+                const response = await fetch("/api/me");
+
+                if (response.ok) {
+
+                    window.location.href = "/index.html";
+
+                }
+
+            } catch (error) {
+
+                console.log("No active session.");
+
+            }
+
+        }
+
+        checkSession();
+
+    </script>
+
+</body>
+
+</html>
